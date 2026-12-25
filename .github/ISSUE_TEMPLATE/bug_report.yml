@@ -1,0 +1,79 @@
+name: Bug report
+description: Report a bug, crash, false positive, or missed detection in hydration-hint
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug in `hydration-hint`!
+        For security vulnerabilities, please use [Security Advisories](https://github.com/sumeethibare/hydration-hint/security/advisories/new) instead of opening a public issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior (or false positive / false negative).
+      placeholder: Expected no hint for ..., but hydration-hint reported ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Paste a minimal TSX/JSX/TS/JS snippet and the command you ran.
+      placeholder: |
+        Command: npx hydration-hint --cwd .
+
+        ```tsx
+        export function Example() {
+          return <div />;
+        }
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual output
+      description: Include terminal or `--json` output if relevant.
+      render: text
+
+  - type: input
+    id: version
+    attributes:
+      label: hydration-hint version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: v22.x / v24.x / v26.x
+    validations:
+      required: true
+
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework
+      options:
+        - Next.js (App Router)
+        - Next.js (Pages Router)
+        - Vite SSR
+        - React
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows

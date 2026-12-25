@@ -1,0 +1,83 @@
+{
+  "name": "hydration-hint",
+  "version": "0.1.0-beta.0",
+  "description": "Make hydration problems easier to investigate.",
+  "type": "module",
+  "license": "MIT",
+  "author": "isuh & co",
+  "homepage": "https://github.com/sumeethibare/hydration-hint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sumeethibare/hydration-hint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sumeethibare/hydration-hint/issues"
+  },
+  "keywords": [
+    "react",
+    "hydration",
+    "ssr",
+    "nextjs",
+    "vite",
+    "static-analysis",
+    "cli",
+    "ast",
+    "isuh"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "hydration-hint": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/integrations/react.d.ts",
+        "default": "./dist/integrations/react.js"
+      },
+      "require": {
+        "types": "./dist/integrations/react.d.cts",
+        "default": "./dist/integrations/react.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "vitest": "^5.1.2"
+  }
+}
